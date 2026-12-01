@@ -26,10 +26,15 @@ Both forecasts use the same purchase rules:
 \item \emph{Batch compute}, for DRP only: new Torino nodes when
       Milano-equivalent peak demand exceeds the fleet, plus cohort refresh.
 \item \emph{Disk}: bought to the on-floor need, with re-purchase at the end
-      of the storage lifetime.
+      of the storage lifetime. The \smInstalledPB{}\,PB installed today has
+      no recorded purchase years, so its replacement is not included.
 \item \emph{Tape}: bought once the cumulative footprint exceeds the capacity
       assumed available.
-\item \emph{Kubernetes}: a fixed annual growth rate, plus cohort refresh.
+\item \emph{Prompt Processing}: Kubernetes nodes bought to its core count,
+      plus cohort refresh, and its Weka working set once per storage
+      lifetime at \smWekaPerTB{} per TB.
+\item \emph{Other Kubernetes}: a fixed annual growth rate, plus cohort
+      refresh.
 \item \emph{Qserv}: bought to the running maximum of the node projection,
       plus cohort refresh.
 \end{itemize}
@@ -87,7 +92,8 @@ Ten-year total & All at the USDF & Shared DRP (USDF only) \\
 Batch compute & \smTenYearBatch{} & \smSplitTenYearBatch{} \\
 Disk & \smTenYearDisk{} & \smSplitTenYearDisk{} \\
 Tape & \smTenYearTape{} & \smTenYearTape{} \\
-Kubernetes & \smTenYearKeights{} & \smTenYearKeights{} \\
+Prompt Processing & \smTenYearPP{} + \smTenYearPPWeka{} Weka & \smTenYearPP{} + \smTenYearPPWeka{} Weka \\
+Other Kubernetes & \smTenYearKeights{} & \smTenYearKeights{} \\
 Qserv & \smTenYearQserv{} & \smTenYearQserv{} \\
 \hline
 Hardware & \smTenYearHardware{} & \smSplitTenYearHardware{} \\
@@ -96,11 +102,11 @@ Total, with hosting and overhead & \smTenYearTotal{} & \smSplitTenYearTotal{} \\
 \end{tabular}
 \end{center}
 
-Tape, Kubernetes and Qserv are the same in both forecasts, because they stay
+Tape, Prompt Processing, Kubernetes and Qserv are the same in both forecasts, because they stay
 at the USDF. The choice of DRP compute estimate is the largest single
 sensitivity. With all processing at the USDF, moving from the superseded
 \wfortyone{} estimate to \vthirty{} (\secref{sec:upcompute}) adds roughly
-\$29M over ten years.
+\$27M over ten years.
 
 The forecast is expected to trigger the project risk on a computing cost
 mismatch (Rubin-DP-T-9). The responses available include:

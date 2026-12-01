@@ -10,8 +10,13 @@ compute of \secref{sec:upcompute}.
 
 \begin{itemize}
 \item \emph{Prompt Processing}, which includes Alert Production and alert
-      distribution, runs on Kubernetes. Its core count is an input held flat
-      across the survey; its disk is in \secref{sec:upstorage}.
+      distribution, needs \smPPCores{} cores, held flat across the survey:
+      \smPPNodes{} Kubernetes nodes, of which \smPPNodesToday{} are in service.
+      Raw images are read from embargo storage. The working set, the rolling
+      Tier~2 products, is on the Kubernetes Weka, which has
+      \smWekaHeadroomTB{}\,TB to spare after it. Long-term products are in
+      \secref{sec:upstorage}. Prompt Processing is costed as its own line
+      (\secref{sec:upbudget}).
 \item \emph{Data Access Centre} compute is 10\% of DRP peak demand, and
       \emph{staff} compute is 10\% of that. These are the same proportions as
       the user compute described in the construction budget, now applied to

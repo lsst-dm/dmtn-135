@@ -5,7 +5,10 @@ Each is an \emph{assumption} or an unresolved discrepancy, not a measurement.
 
 \begin{enumerate}
 \item \textbf{Live-intermediate fraction} (\smLiveFrac). It dominates on-floor
-      storage and has not been measured.
+      storage and has not been measured. One check: the three warp types,
+      which coexist at the end of DRP stage 3, are about 20\,PB of the DR1
+      table, or about 45\% of its intermediates. Deleting warps earlier, with
+      skymap-aware grouping, would bring the peak down.
 \item \textbf{DR1 compute basis}: \vthirty{} (\smDRoneNodeDays{} node-days)
       against the earlier \wfortyone{} estimate (about 5{,}700). DP2's measured
       cost per visit is closer to the earlier figure (\secref{sec:upcompute}).
@@ -40,7 +43,17 @@ Each is an \emph{assumption} or an unresolved discrepancy, not a measurement.
       Rubin, and how much archive is already on the floor.
 \item \textbf{Kubernetes allocatable cores}: 48 in planning documents against
       64 hardware threads deployed (DM-54218).
-\item \textbf{DR1-scale sizes} for Scarlet models and HiPS maps.
+\item \textbf{DR1-scale size} for HiPS maps.
+\item \textbf{Prompt Tier 1 retention} (\smTOneKeep{} years). It depends on
+      how soon after observing each data release comes out.
+\item \textbf{Year-1 visit rate}. RFC-1185 (proposed) would take
+      template-tier visits in 20-second exposures, raising the year-1 data
+      rate above \smVisits{} visits per night.
+\item \textbf{Dual coadds}. RFC-1186 asks for the cost of a second,
+      depth-uniform set of coadds at some releases (for example DR1, DR5 and
+      DR9). The model has one set.
+\item \textbf{Replacing the disk installed today} (\smInstalledPB\,PB). Its
+      purchase years are not recorded, so the forecast never replaces it.
 \item \textbf{Hosting and overhead rates}, which were not re-quoted, and a
       price for the fast (NVMe) tier.
 \end{enumerate}
